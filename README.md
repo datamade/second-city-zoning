@@ -46,13 +46,30 @@ docker compose up
 
 ## Updating Zoning data
 
-The City of Chicago publishes its latest Zoning information on an ArcGIS server. Here's the steps to update this site, which we do annualy:
+The City of Chicago publishes its latest Zoning information on an ArcGIS server. Here are the steps to update this site, which we do annually. Replace `YYYY-MM-DD` with the date you download the data.
 
-1. Setup and install [`pyesridump`](https://github.com/openaddresses/pyesridump)
-2. Run `esri2geojson https://gisapps.cityofchicago.org/arcgis/rest/services/ExternalApps/Zoning/MapServer/1 chicago-zoning.geojson
-3. Use `ogr2ogr` to simplify the geometries and reduce the size. This can be done via the command line or with QGIS. We use a tolerance of `0.00003`
-4. Use https://open-innovations.github.io/geojson-minify/ to remove properties we don't use. We only make use of `zone_type`, `zone_class`, and `ordinance_num`
-5. `gzip` the GeoJSON file and place in the `/data` folder.
+1. Install [`pyesridump`](https://github.com/openaddresses/pyesridump) (`pip install esridump` or `pipx install esridump`). Note that the command it installs is `esri2geojson`, not `esri-dump` (that's a different, Node-based tool).
+2. Download the full dataset into the `/data` folder:
+
+   ```bash
+   esri2geojson https://gisapps.cityofchicago.org/arcgis/rest/services/ExternalApps/Zoning/MapServer/1 data/chicago-zoning-YYYY-MM-DD.geojson
+   ```
+
+3. Simplify the geometries and keep only the properties the site uses: `zone_type`, `zone_class` and `ordinance_num`. The city's server returns these field names in uppercase, but the site expects lowercase, so rename them in the same step. We use a simplification tolerance of `0.00003`.
+
+   ```bash
+   ogr2ogr -f GeoJSON data/chicago-zoning-YYYY-MM-DD-simple.geojson data/chicago-zoning-YYYY-MM-DD.geojson \
+     -simplify 0.00003 \
+     -sql 'SELECT ZONE_TYPE AS zone_type, ZONE_CLASS AS zone_class, ORDINANCE_NUM AS ordinance_num FROM "chicago-zoning-YYYY-MM-DD"'
+   ```
+
+4. Gzip the simplified file, keeping the uncompressed copy:
+
+   ```bash
+   gzip -9 -k data/chicago-zoning-YYYY-MM-DD-simple.geojson
+   ```
+
+5. Update the file path passed to `loadFromGzip` in `js/MapLibreLib.js` to point to the new `.geojson.gz` file.
 
 ## Team
 
