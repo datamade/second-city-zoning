@@ -1,4 +1,4 @@
-port: 5000
+port: 5005
 markdown: kramdown
 name: 2nd City Zoning
 title: 2nd City Zoning - An interactive map of Chicago's zoning code
@@ -17,3 +17,5 @@ navigation:
     url: /zoning_rules/
   - text: "<i class='fa fa-fw fa-info-circle'></i> About"
     url: /about/
+exclude:
+  - venv

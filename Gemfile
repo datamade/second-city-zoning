@@ -1,4 +1,7 @@
-source "http://rubygems.org"
+source "https://rubygems.org"
 
-# web
-gem 'jekyll', '4.1.1'
+gem "webrick", "~> 1.7"
+gem "jekyll", "~> 4.3"
+gem "jekyll-environment-variables"
+gem 'jekyll-redirect-from'
+gem "bigdecimal"
