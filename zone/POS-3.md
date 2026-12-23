@@ -2,7 +2,7 @@
 layout: zone
 category: zones
 title: "POS-3 - Open Space or Natural Area"
-description: "Vacant strips of open land in the Calumet industrial area that are are not in a manufacturing district."
+description: "Vacant strips of open land in the Calumet industrial area that are not in a manufacturing district."
 zone_type_name: Parks and Open Space
 zone_type: "12"
 maximum_building_height: "Size, location, and design of all buildings must be approved by whichever local government owns the park or open space."
@@ -19,7 +19,7 @@ old_description: "Open
 Space/Natural 
 Areas"
 district_type_code: "POS-3"
-juan_description: "Vacant strips of open land in the Calumet industrial area that are are not in a manufacturing district."
+juan_description: "Vacant strips of open land in the Calumet industrial area that are not in a manufacturing district."
 side_setback: "1 ft for each foot of building height."
 lot_area_per_unit: "Size, location, and design of all buildings must be approved by whichever local government owns the park or open space."
 ---

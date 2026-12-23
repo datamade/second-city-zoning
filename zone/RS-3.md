@@ -12,7 +12,7 @@ front_yard_setback: "Setback is the average front yard depth of nearest 2 lots (
 floor_area_ratio: "0.9"
 zoning_code_section: "17-2-0102"
 old_zoning_ordinance_code: "R3"
-rear_yard_open_space: "225 sq ft per dwelling unit, or 6.5% of the lot area, which ever is greater."
+rear_yard_open_space: "225 sq ft per dwelling unit, or 6.5% of the lot area, whichever is greater."
 on_site_open_space: "N/A"
 district_title: "Residential Single-Unit District"
 old_description: "Single family homes"

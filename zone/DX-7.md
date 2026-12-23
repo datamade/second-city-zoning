@@ -2,7 +2,7 @@
 layout: zone
 category: zones
 title: "DX-7 - Downtown Mixed-Use District"
-description: "Downtown high-rises - offices or apartments - with ground-floor stores. Prevalent on the edges of Loop: east of Dearborn Ave, in River North, the South Loop, and the West Loop."
+description: "Downtown high-rises - offices or apartments - with ground-floor stores. Prevalent on the edges of the Loop: east of Dearborn Ave, in River North, the South Loop, and the West Loop."
 zone_type_name: Downtown Mixed-Use
 zone_type: "7"
 maximum_building_height: "None, but buildings taller than city&#39;s &quot;building height thresholds&quot; require Planned Development review."
@@ -18,7 +18,7 @@ district_title: "Downtown Mixed-Use District"
 old_description: "Downtown Mixed-Use district. Accommodates office, commercial, public, institutional and residential development. The district promotes vertical mixed-use (residential/nonresidential) 
 projects that contain active ground-floor uses."
 district_type_code: "DX-7"
-juan_description: "Downtown high-rises - offices or apartments - with ground-floor stores. Prevalent on the edges of Loop&#58; east of Dearborn Ave, in River North, the South Loop, and the West Loop."
+juan_description: "Downtown high-rises - offices or apartments - with ground-floor stores. Prevalent on the edges of the Loop&#58; east of Dearborn Ave, in River North, the South Loop, and the West Loop."
 side_setback: "None"
 lot_area_per_unit: "145 sq ft/dwelling unit, 90 sq ft/efficiency unit, 75 sq ft/SRO unit"
 ---

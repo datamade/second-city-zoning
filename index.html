@@ -29,7 +29,7 @@ layout: default
               </li>
             </ul>
             <p>
-              To make Chicago's zoning code digestible by humans, we took inspiration from one of our favorite games: <a href="http://en.wikipedia.org/wiki/SimCity_2000">Sim City 2000</a>.
+              To make Chicago's zoning code digestible by humans, we took inspiration from one of our favorite games: <a href="https://en.wikipedia.org/wiki/SimCity_2000">Sim City 2000</a>.
             </p>
             <p>
               It started with the color scheme: <strong style='color: #7DD67D;'>green</strong>
@@ -192,7 +192,7 @@ layout: default
     <div id="map"></div>
 
     <span class='pull-right'>
-      Data accurate as of Dec 22, 2026. By <a class='yay-link' href='https://datamade.us'>DataMade</a>, <a class='yay-link' href='http://derekeder.com'>Derek Eder</a>, and <a href='https://jpvelez.contently.com'>Juan-Pablo Velez</a><a class='simcopter' href='#'>.</a>
+      {% if site.data.last_checked.checked %}Data accurate as of {{ site.data.last_checked.checked | date: "%b %-d, %Y" }}. {% endif %}By <a class='yay-link' href='https://datamade.us'>DataMade</a>, <a class='yay-link' href='https://derekeder.com'>Derek Eder</a>, and <a href='https://www.linkedin.com/in/jpvelez/'>Juan-Pablo Velez</a><a class='simcopter' href='#'>.</a>
     </span>
   </div>
 </div>
