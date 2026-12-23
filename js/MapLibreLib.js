@@ -71,7 +71,7 @@ var MapLibreLib = {
     // initialize is called in multiple places - only load data if we dont have it yet
     if (MapLibreLib.map.getSource('zoning-data') == null) {
       MapLibreLib.map.on('load', () => {
-        loadFromGzip('/data/chicago-zoning-2026-12-22-simple.geojson.gz').then(
+        loadFromGzip('/data/chicago-zoning-simple.geojson.gz').then(
           (d) => {
             MapLibreLib.map.addSource('zoning-data', {
               type: 'geojson',

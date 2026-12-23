@@ -1,0 +1,51 @@
+name: Update zoning data
+
+on:
+  schedule:
+    # Mondays at 6:00 AM Chicago time (11:00 UTC; 12:00 UTC during daylight saving).
+    - cron: "0 11 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Download and process the latest zoning data
+        id: update
+        run: python scripts/update_zoning_data.py
+
+      - name: Publish a release
+        if: steps.update.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FEATURE_COUNT: ${{ steps.update.outputs.feature_count }}
+        run: |
+          today=$(TZ=America/Chicago date +%Y-%m-%d)
+          gh release create "data-$today" data/chicago-zoning-simple.geojson.gz \
+            --title "Zoning data $today" \
+            --notes "Chicago zoning districts downloaded from the City of Chicago on $today: $FEATURE_COUNT districts, simplified for the map."
+
+      - name: Rebuild the site on Netlify
+        if: steps.update.outputs.changed == 'true'
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$NETLIFY_BUILD_HOOK" ]; then
+            echo "::warning::The NETLIFY_BUILD_HOOK secret isn't set, so the site wasn't rebuilt."
+            exit 0
+          fi
+          curl -fsS -X POST -d '{}' "$NETLIFY_BUILD_HOOK"

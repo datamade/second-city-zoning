@@ -16,6 +16,14 @@ source](http://secondcityzoning.org/about#code) and built with [open data](http:
 
 ## Running locally
 
+The map's zoning data isn't committed to the repository. Before running the site, download the latest version from GitHub releases (see [Updating Zoning data](#updating-zoning-data)):
+
+```bash
+curl -fsSL -o data/chicago-zoning-simple.geojson.gz https://github.com/datamade/second-city-zoning/releases/latest/download/chicago-zoning-simple.geojson.gz
+```
+
+Then:
+
 ```bash
 git clone git@github.com:datamade/second-city-zoning.git
 cd site_template
@@ -46,30 +54,26 @@ docker compose up
 
 ## Updating Zoning data
 
-The City of Chicago publishes its latest Zoning information on an ArcGIS server. Here are the steps to update this site, which we do annually. Replace `YYYY-MM-DD` with the date you download the data.
+The City of Chicago publishes its latest zoning information on an [ArcGIS server](https://gisapps.cityofchicago.org/arcgis/rest/services/ExternalApps/Zoning/MapServer/1). A GitHub Action ([`.github/workflows/update-zoning-data.yml`](.github/workflows/update-zoning-data.yml)) checks it every Monday morning and, when the data has changed, publishes it as a [GitHub release](https://github.com/datamade/second-city-zoning/releases) and rebuilds the site.
 
-1. Install [`pyesridump`](https://github.com/openaddresses/pyesridump) (`pip install esridump` or `pipx install esridump`). Note that the command it installs is `esri2geojson`, not `esri-dump` (that's a different, Node-based tool).
-2. Download the full dataset into the `/data` folder:
+The Action runs [`scripts/update_zoning_data.py`](scripts/update_zoning_data.py), which:
 
-   ```bash
-   esri2geojson https://gisapps.cityofchicago.org/arcgis/rest/services/ExternalApps/Zoning/MapServer/1 data/chicago-zoning-YYYY-MM-DD.geojson
-   ```
+1. Downloads every zoning district using [`pyesridump`](https://github.com/openaddresses/pyesridump).
+2. Simplifies the geometries with a tolerance of `0.00003`, and keeps only the properties the site uses: `zone_type`, `zone_class` and `ordinance_num`. The city's server returns these field names in uppercase, and the script lowercases them, which is what the site expects.
+3. Checks that the result looks complete, and stops without changing anything if it doesn't.
+4. Compares the result with the latest release. If nothing has changed, it stops there.
+5. Otherwise, writes `data/chicago-zoning-simple.geojson.gz`.
 
-3. Simplify the geometries and keep only the properties the site uses: `zone_type`, `zone_class` and `ordinance_num`. The city's server returns these field names in uppercase, but the site expects lowercase, so rename them in the same step. We use a simplification tolerance of `0.00003`.
+The Action then publishes that file as a release tagged `data-YYYY-MM-DD`, and calls a Netlify build hook (stored in the `NETLIFY_BUILD_HOOK` repository secret) to rebuild the site. When Netlify builds the site, [`netlify.toml`](netlify.toml) downloads the file from the latest release into `data/`, so the map always loads `/data/chicago-zoning-simple.geojson.gz`. That file is not committed to the repository.
 
-   ```bash
-   ogr2ogr -f GeoJSON data/chicago-zoning-YYYY-MM-DD-simple.geojson data/chicago-zoning-YYYY-MM-DD.geojson \
-     -simplify 0.00003 \
-     -sql 'SELECT ZONE_TYPE AS zone_type, ZONE_CLASS AS zone_class, ORDINANCE_NUM AS ordinance_num FROM "chicago-zoning-YYYY-MM-DD"'
-   ```
+To publish an update right away, use **Run workflow** on the [Action's page](https://github.com/datamade/second-city-zoning/actions/workflows/update-zoning-data.yml). To roll back a bad update, delete the newest release and rebuild the site on Netlify.
 
-4. Gzip the simplified file, keeping the uncompressed copy:
+To run the script locally:
 
-   ```bash
-   gzip -9 -k data/chicago-zoning-YYYY-MM-DD-simple.geojson
-   ```
-
-5. Update the file path passed to `loadFromGzip` in `js/MapLibreLib.js` to point to the new `.geojson.gz` file.
+```bash
+pip install -r scripts/requirements.txt
+python scripts/update_zoning_data.py
+```
 
 ## Team
 
