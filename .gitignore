@@ -2,3 +2,4 @@
 _site
 .jekyll-cache
 data/chicago-zoning-simple.geojson.gz
+__pycache__/
