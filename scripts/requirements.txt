@@ -1,0 +1,2 @@
+esridump==1.14.0
+shapely==2.2.0
