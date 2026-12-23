@@ -1,5 +1,11 @@
 [build]
-  # Download the latest zoning data from GitHub releases, then build the site.
+  # Download the latest zoning data, and the date it was last checked, from
+  # GitHub releases, then build the site.
   # See "Updating Zoning data" in the README.
-  command = "curl -fsSL -o data/chicago-zoning-simple.geojson.gz https://github.com/datamade/second-city-zoning/releases/latest/download/chicago-zoning-simple.geojson.gz && bundle exec jekyll build"
+  command = """
+    curl -fsSL -o data/chicago-zoning-simple.geojson.gz https://github.com/datamade/second-city-zoning/releases/latest/download/chicago-zoning-simple.geojson.gz && \
+    mkdir -p _data && \
+    (curl -fsSL -o _data/last_checked.json https://github.com/datamade/second-city-zoning/releases/latest/download/last-checked.json || echo "No last-checked.json in the latest release; the footer will leave out the date.") && \
+    bundle exec jekyll build
+  """
   publish = "_site"

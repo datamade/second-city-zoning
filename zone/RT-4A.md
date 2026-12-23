@@ -12,7 +12,7 @@ front_yard_setback: "15ft, or 12% of lot depth, whichever is less. Alternatively
 floor_area_ratio: "1.2. 1.5 for buildings containing less than 20 dwelling units, where at least 33% of these are &quot;accessible.&quot;"
 zoning_code_section: "17-2-0103"
 old_zoning_ordinance_code: ""
-rear_yard_open_space: "65 sq ft per dwelling unit, or 6.5% of the lot area, which ever is greater."
+rear_yard_open_space: "65 sq ft per dwelling unit, or 6.5% of the lot area, whichever is greater."
 on_site_open_space: "N/A"
 district_title: "Residential Two-Flat, Townhouse and Multi-Unit District"
 old_description: "3 Flats and Townhouses"

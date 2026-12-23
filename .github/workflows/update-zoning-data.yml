@@ -39,8 +39,16 @@ jobs:
             --title "Zoning data $today" \
             --notes "Chicago zoning districts downloaded from the City of Chicago on $today: $FEATURE_COUNT districts, simplified for the map."
 
+      - name: Record when the data was last checked
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          today=$(TZ=America/Chicago date +%Y-%m-%d)
+          echo "{\"checked\": \"$today\"}" > last-checked.json
+          tag=$(gh release view --json tagName -q .tagName)
+          gh release upload "$tag" last-checked.json --clobber
+
       - name: Rebuild the site on Netlify
-        if: steps.update.outputs.changed == 'true'
         env:
           NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
         run: |

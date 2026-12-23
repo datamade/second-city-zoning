@@ -9,7 +9,7 @@
 -   explore **zoning patterns** throughout the city
 
 To make Chicago’s zoning code digestible by humans, we took inspiration
-from one of our favorite games: [Sim City 2000](http://en.wikipedia.org/wiki/SimCity_2000). It started with the color scheme and from there we got a little carried away. Graphics, sounds, music, oh my.
+from one of our favorite games: [Sim City 2000](https://en.wikipedia.org/wiki/SimCity_2000). It started with the color scheme and from there we got a little carried away. Graphics, sounds, music, oh my.
 
 2nd City Zoning is entirely [open
 source](http://secondcityzoning.org/about#code) and built with [open data](http://secondcityzoning.org/about#data).
@@ -36,7 +36,7 @@ Then navigate to http://localhost:5000/
 
 ### Run in a Docker container
 
-If you have Docker installed, can avoid some of the hassle of installing Jekyll and/or Ruby by pulling from the offical Jekyll image, installing dependancies, and serving locally. 
+If you have Docker installed, can avoid some of the hassle of installing Jekyll and/or Ruby by pulling from the official Jekyll image, installing dependencies, and serving locally. 
 
 This is especially handy if you're on Windows machine:
 
@@ -50,7 +50,7 @@ docker compose up
 * [MapLibre-GL JS](https://maplibre.org/maplibre-gl-js/docs/)
 * [jQuery](http://jquery.org)
 * [jQuery Address](http://www.asual.com/jquery/address)
-* [Bootstrap](http://getbootstrap.com)
+* [Bootstrap](https://getbootstrap.com)
 
 ## Updating Zoning data
 
@@ -65,6 +65,8 @@ The Action runs [`scripts/update_zoning_data.py`](scripts/update_zoning_data.py)
 5. Otherwise, writes `data/chicago-zoning-simple.geojson.gz`.
 
 The Action then publishes that file as a release tagged `data-YYYY-MM-DD`, and calls a Netlify build hook (stored in the `NETLIFY_BUILD_HOOK` repository secret) to rebuild the site. When Netlify builds the site, [`netlify.toml`](netlify.toml) downloads the file from the latest release into `data/`, so the map always loads `/data/chicago-zoning-simple.geojson.gz`. That file is not committed to the repository.
+
+At the end of every successful run, whether or not the data changed, the Action also uploads `last-checked.json` to the latest release and rebuilds the site. Netlify downloads it into `_data/`, and the map's footer uses it to show the "Data accurate as of" date. If a run fails, the date isn't updated.
 
 To publish an update right away, use **Run workflow** on the [Action's page](https://github.com/datamade/second-city-zoning/actions/workflows/update-zoning-data.yml). To roll back a bad update, delete the newest release and rebuild the site on Netlify.
 
